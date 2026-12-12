@@ -1,0 +1,34 @@
+# Records each submodule's main tip. Each project pings this on push to main
+# (notify-transito.yml there); the button and the daily run catch anything missed.
+name: Sync submodules
+on:
+  repository_dispatch:
+    types: [submodule-updated]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 18 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: sync-submodules
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move submodules to their main tips
+        run: git submodule update --init --remote --depth 1
+      - name: Commit and push if any moved
+        env:
+          SOURCE: ${{ github.event.client_payload.repo }}
+        run: |
+          if git diff --quiet; then
+            echo "Submodules already on main."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "🛠️ Update submodules to main${SOURCE:+ ($SOURCE)}"
+          git push
