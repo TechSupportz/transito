@@ -3,8 +3,8 @@
 Clone all four projects at the commits pinned by this repository.
 
 ```sh
-git clone --recurse-submodules https://github.com/TechSupportz/transito-workspace.git
-cd transito-workspace
+git clone --recurse-submodules https://github.com/TechSupportz/transito.git
+cd transito
 ```
 
 | Project | Directory | Development branch |
