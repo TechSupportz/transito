@@ -5,12 +5,12 @@
 [submodule "transito-mrt-data"]
 	path = transito-mrt-data
 	url = https://github.com/TechSupportz/transito-mrt-data.git
-	branch = dev
+	branch = main
 [submodule "transito-server"]
 	path = transito-server
 	url = https://github.com/TechSupportz/transito-server.git
-	branch = dev
+	branch = main
 [submodule "transito_flutter"]
 	path = transito_flutter
 	url = https://github.com/TechSupportz/transito-flutter.git
-	branch = dev
+	branch = main
