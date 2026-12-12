@@ -1,4 +1,4 @@
-[<img width="1200" alt="Transito" src="https://github.com/user-attachments/assets/f34b4d0e-964c-4d95-a882-d993bb7544f2" />](https://transito.tnitish.com)
+[<img width="1200" alt="Transito" src="./.github/transito.webp" />](https://transito.tnitish.com)
 
 ## Transito: The last bus timing app you'll ever need
 
@@ -22,12 +22,3 @@ Public bus timings come from [LTA DataMall](https://datamall.lta.gov.sg/content/
 | [Server](./transito-server) | Provides arrival times, nearby stops and search results |
 | [MRT data](./transito-mrt-data) | Generates light and dark versions of the MRT map |
 | [Website](./transito-landing) | The Transito website and download links |
-
-Clone all four repositories together with Git submodules.
-
-```sh
-git clone --recurse-submodules https://github.com/TechSupportz/transito.git
-cd transito
-```
-
-After pulling changes, run `git submodule update --init --recursive` to check out the commits pinned by this repository.
