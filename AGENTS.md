@@ -8,4 +8,4 @@ This repo records each submodule's `main`. Work happens on the submodules' `dev`
 
 To record a tip right away, run it by hand: `gh workflow run sync-submodules.yml -R TechSupportz/transito`. Pull this repo before committing here, since the workflow pushes to `main`.
 
-Local checkouts sit on `dev`, so `git status` here shows submodules as modified (`M` or ` m`); that is the working state, not something to stage.
+Local checkouts usually sit on `dev`, so their commits differ from the ones recorded here. That is the working state: don't stage submodule pointers.
